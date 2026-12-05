@@ -1,0 +1,11 @@
+[Unit]
+Description=Brown Dust 2 Daily Web Shop Sign-in
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+WorkingDirectory=/opt/bd2-redeemer
+ExecStart=/usr/bin/python3 /opt/bd2-redeemer/signin.py
+TimeoutStartSec=180

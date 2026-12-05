@@ -1,0 +1,15 @@
+[Unit]
+Description=Brown Dust 2 Auto Redeemer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/bd2-redeemer
+ExecStart=/usr/bin/python3 -u /opt/bd2-redeemer/auto_redeem.py --watch --interval 30 --skip-signin
+UMask=0077
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

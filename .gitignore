@@ -1,0 +1,22 @@
+# Private credentials and account configuration
+.token*
+.webshop-auth*
+.nickname
+.env
+.env.*
+!.env.example
+# Runtime state
+logs/
+redeem_history*.json
+redeem_history*.lock
+.redeem-history-*
+*.tmp
+# Local development output and old copies
+__pycache__/
+*.py[cod]
+*.bak
+.venv/
+.agents/
+.codex/
+.aws/
+docs/superpowers/

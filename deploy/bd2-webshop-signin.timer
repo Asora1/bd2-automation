@@ -1,0 +1,10 @@
+[Unit]
+Description=Brown Dust 2 Web Shop Sign-in Every Morning
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 Asia/Shanghai
+Persistent=true
+Unit=bd2-webshop-signin.service
+
+[Install]
+WantedBy=timers.target

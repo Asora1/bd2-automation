@@ -1,0 +1,36 @@
+name: Linux and Windows tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Offline unit and process-lock tests
+        run: python -m unittest discover -v
+      - name: CLI smoke tests
+        run: |
+          python signin.py --help
+          python redeem.py --help
+          python auto_redeem.py --help
+      - name: Validate Windows task setup without registering tasks
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $python = (Get-Command python).Source
+          & .\deploy\install-windows-tasks.ps1 -PythonPath $python -WhatIf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

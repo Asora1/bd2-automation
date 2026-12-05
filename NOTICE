@@ -1,0 +1,12 @@
+This project includes and adapts Brown Dust 2 redemption/sign-in work from:
+https://github.com/XiaoYiWeio/brown-dust-2
+Copyright (c) 2026 XiaoYiWeio, MIT License (see LICENSE).
+
+The Firebase / Neon login integration follows the public official Web Shop
+client's authentication protocol. Firebase's client configuration is read from
+the official public configuration endpoint at runtime, not embedded in source.
+The client configuration and Neon app ID identify the official application;
+they are not the maintainer's account credentials.
+
+This is an unofficial project and is not affiliated with NEOWIZ, GAMFS N,
+Google, Firebase or Neon. Game names and other trademarks belong to their owners.
